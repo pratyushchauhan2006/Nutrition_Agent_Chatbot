@@ -23,13 +23,13 @@ from pydantic import BaseModel
 dotenv.load_dotenv()
 
 # ==============================================================================
-# 0. GEMINI API CLIENT SETUP (via OpenAI-Compatible Endpoint)
+# 0. GROQ API CLIENT SETUP (via OpenAI-Compatible Endpoint)
 # ==============================================================================
-gemini_client = AsyncOpenAI(
-    api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
-    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+groq_client = AsyncOpenAI(
+    api_key=os.environ.get("GROQ_API_KEY", "").strip(),
+    base_url="https://api.groq.com/openai/v1",
 )
-set_default_openai_client(gemini_client)
+set_default_openai_client(groq_client)
 set_default_openai_api("chat_completions")
 set_tracing_disabled(True)
 
