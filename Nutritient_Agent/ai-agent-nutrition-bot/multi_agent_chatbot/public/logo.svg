@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NutriPulse AI">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22c55e"/>
+      <stop offset="1" stop-color="#15803d"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#bg)"/>
+  <path d="M44 18c-12 1-19 6-20 14-1 6 4 11 10 10 8-1 11-9 10-24z" fill="#ecfdf5"/>
+  <path d="M38 44c-6 0-11-4-12-10" stroke="#15803d" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <circle cx="22" cy="44" r="3" fill="#bbf7d0"/>
+  <circle cx="28" cy="48" r="2" fill="#86efac"/>
+</svg>

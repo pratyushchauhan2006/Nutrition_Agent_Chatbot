@@ -1,0 +1,19 @@
+# Runtime dependencies.
+#
+# The traceloop / OpenTelemetry pins are required: chainlit 2.8.0 depends on
+# literalai, which imports traceloop, and traceloop-sdk 0.47.1 is the last
+# release compatible with the opentelemetry 1.37 / 0.58b0 instrumentation API.
+# Without these pins pip resolves a newer combination that fails at import with
+# "cannot import name 'LogExporter' from 'opentelemetry.sdk._logs.export'".
+
+chainlit==2.8.0
+openai-agents==0.3.0
+chromadb==1.0.21
+python-dotenv==1.1.1
+
+# Pins that keep chainlit's literalai -> traceloop import working.
+traceloop-sdk==0.47.1
+opentelemetry-api==1.37.0
+opentelemetry-sdk==1.37.0
+opentelemetry-instrumentation==0.58b0
+opentelemetry-semantic-conventions==0.58b0

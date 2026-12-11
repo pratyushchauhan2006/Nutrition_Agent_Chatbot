@@ -1,0 +1,30 @@
+[project]
+# Session timeout in seconds (1 hour)
+session_timeout = 3600
+# User session timeout in seconds (15 days)
+user_session_timeout = 1296000
+cache = false
+allow_origins = ["*"]
+
+[features]
+unsafe_allow_html = false
+latex = false
+
+[UI]
+# Name displayed in the browser tab and chatbot header
+name = "NutriPulse AI"
+
+# Chain of Thought display mode: "hidden", "tool_call", or "full"
+cot = "tool_call"
+
+# Default theme (users can still toggle light/dark)
+default_theme = "light"
+
+# Default layout
+layout = "wide"
+
+# Local logo shipped in multi_agent_chatbot/public/
+logo_file_url = "/public/logo.svg"
+
+[meta]
+generated_by = "2.8.0"

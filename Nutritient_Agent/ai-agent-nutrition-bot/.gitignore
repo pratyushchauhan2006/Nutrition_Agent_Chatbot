@@ -1,0 +1,18 @@
+# Environment variables & secrets (NEVER push to GitHub)
+.env
+.env.local
+*.env
+!.env.template
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local Chainlit, SQLite session DBs & OS artifacts
+*.log
+*.db
+conversation_history*
+.files/
+.DS_Store

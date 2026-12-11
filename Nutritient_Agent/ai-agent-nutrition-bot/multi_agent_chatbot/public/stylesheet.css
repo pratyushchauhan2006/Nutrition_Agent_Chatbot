@@ -1,0 +1,75 @@
+/* NutriPulse AI – light custom theme for Chainlit 2.8
+   Keep selectors generic: Chainlit's tailwind classes are hashed and unstable. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --np-green: #16a34a;
+  --np-green-dark: #15803d;
+  --np-green-soft: rgba(22, 163, 74, 0.10);
+  --np-ink: #0f172a;
+  --np-muted: #64748b;
+  --np-border: rgba(148, 163, 184, 0.32);
+  --np-radius: 14px;
+}
+
+body,
+#root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--np-ink);
+}
+
+/* Links and focus rings */
+a { color: var(--np-green-dark); }
+a:hover { text-decoration: underline; }
+*:focus-visible { outline: 2px solid var(--np-green); outline-offset: 2px; }
+
+/* Buttons: softer, rounder */
+button { border-radius: 999px; }
+button[type="submit"] { font-weight: 600; }
+
+/* Chat input */
+#chat-input,
+textarea {
+  border-radius: var(--np-radius) !important;
+}
+
+/* Starter cards */
+button[class*="starter"],
+a[class*="starter"] {
+  border-radius: var(--np-radius) !important;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+button[class*="starter"]:hover,
+a[class*="starter"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+/* Markdown tables (meal / calorie tables) */
+table { border-collapse: collapse; width: 100%; margin: 0.5rem 0; }
+th, td { border: 1px solid var(--np-border); padding: 0.45rem 0.65rem; text-align: left; }
+th { background: var(--np-green-soft); font-weight: 600; }
+tbody tr:nth-child(even) { background: rgba(148, 163, 184, 0.06); }
+
+/* Code / tool arguments */
+pre {
+  border-radius: 10px !important;
+  border: 1px solid var(--np-border);
+}
+code { font-size: 0.86em; }
+
+/* Tool steps: keep the chain-of-thought tidy */
+[class*="step"] { border-radius: 10px; }
+
+/* Nicer scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.55); }
+
+/* Small print */
+footer, [class*="disclaimer"] { color: var(--np-muted); font-size: 0.78rem; }
