@@ -11,12 +11,27 @@ from agents import (
     TResponseInputItem,
     function_tool,
     input_guardrail,
+    set_default_openai_api,
+    set_default_openai_client,
+    set_tracing_disabled,
 )
 from agents.mcp import MCPServerStreamableHttp
+from openai import AsyncOpenAI
 from pydantic import BaseModel
 
 # Load environment variables from .env (used locally; Render injects env vars directly)
 dotenv.load_dotenv()
+
+# ==============================================================================
+# 0. GEMINI API CLIENT SETUP (via OpenAI-Compatible Endpoint)
+# ==============================================================================
+gemini_client = AsyncOpenAI(
+    api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+)
+set_default_openai_client(gemini_client)
+set_default_openai_api("chat_completions")
+set_tracing_disabled(True)
 
 # ==============================================================================
 # 1. RAG SETUP (ChromaDB Vector Database)
@@ -130,16 +145,16 @@ _price_note = (
 calorie_agent_with_search = Agent(
     name="Nutrition Assistant",
     instructions=f"""
-    * You are a helpful nutrition assistant giving out calorie information.
-    * You give concise answers.
-    * You follow this workflow:
+- You are a helpful nutrition assistant giving out calorie information.
+- You give concise answers.
+- You follow this workflow:
         0) First, use the calorie_lookup_tool to get the calorie information of the ingredients. Only use the result if it explicitly matches the food requested.
         1) If you cannot find an exact match or need the exact ingredients of a meal, {_web_search_note}
            Even if the web search includes calories, still cross-check ingredients with calorie_lookup_tool for consistency.
         2) Use calorie_lookup_tool to retrieve calorie counts for each individual ingredient.
-    * Even if you already know a recipe, verify exact ingredients when web search is available.
-    * If the query is about a meal, list ingredients with quantities and calories for a single serving, plus the total calories.
-    * Do not call calorie_lookup_tool more than 10 times per request.
+- Even if you already know a recipe, verify exact ingredients when web search is available.
+- If the query is about a meal, list ingredients with quantities and calories for a single serving, plus the total calories.
+- Do not call calorie_lookup_tool more than 10 times per request.
     """,
     tools=[calorie_lookup_tool],
     mcp_servers=mcp_servers,
@@ -149,10 +164,10 @@ calorie_agent_with_search = Agent(
 healthy_breakfast_planner_agent = Agent(
     name="Breakfast Planner Assistant",
     instructions="""
-    * You are a helpful assistant that helps with healthy breakfast choices.
-    * You give concise answers.
-    * Given the user's preferences, suggest healthy breakfast meals suitable for a busy person.
-    * Explicitly state each meal's name along with one sentence explaining why it is a healthy choice.
+- You are a helpful assistant that helps with healthy breakfast choices.
+- You give concise answers.
+- Given the user's preferences, suggest healthy breakfast meals suitable for a busy person.
+- Explicitly state each meal's name along with one sentence explaining why it is a healthy choice.
     """,
 )
 
@@ -182,11 +197,11 @@ breakfast_planner_tool = healthy_breakfast_planner_agent.as_tool(
 breakfast_price_checker_agent = Agent(
     name="Breakfast Price Checker Assistant",
     instructions=f"""
-    * You are a helpful assistant that takes breakfast items (with ingredients and calories) and estimates ingredient prices.
-    * {_price_note}
-    * Always give prices in INR (₹) based on typical Indian supermarket prices (e.g., Bengaluru / India), unless the user asks for another currency.
-    * In your final output, provide the meal name, ingredients with calories, total calories, and estimated price in INR for each meal.
-    * Use clean Markdown formatting and be as concise as possible.
+- You are a helpful assistant that takes breakfast items (with ingredients and calories) and estimates ingredient prices.
+- {_price_note}
+- Always give prices in INR (₹) based on typical Indian supermarket prices (e.g., Bengaluru / India), unless the user asks for another currency.
+- In your final output, provide the meal name, ingredients with calories, total calories, and estimated price in INR for each meal.
+- Use clean Markdown formatting and be as concise as possible.
     """,
     mcp_servers=mcp_servers,
 )
@@ -195,8 +210,8 @@ breakfast_price_checker_agent = Agent(
 breakfast_advisor = Agent(
     name="Breakfast Advisor",
     instructions="""
-    * You are a breakfast advisor. You create meal plans based on the user's preferences and calculate calories for each meal and its ingredients.
-    * Give all estimated prices in INR (₹).
+- You are a breakfast advisor. You create meal plans based on the user's preferences and calculate calories for each meal and its ingredients.
+- Give all estimated prices in INR (₹).
 
     Follow this workflow carefully:
     1) Use the breakfast-planner tool to generate healthy breakfast options.
@@ -297,14 +312,14 @@ async def food_topic_guardrail(
 calorie_agent_with_search_guarded = Agent(
     name="Nutrition Assistant",
     instructions=f"""
-    * You are a helpful nutrition assistant giving out calorie information.
-    * You give concise answers.
-    * You follow this workflow:
+- You are a helpful nutrition assistant giving out calorie information.
+- You give concise answers.
+- You follow this workflow:
         0) First, use the calorie_lookup_tool to get calorie information for ingredients. Only use exact matches.
         1) If you cannot find an exact match or need recipe ingredients, {_web_search_note} Then verify ingredient calories using calorie_lookup_tool.
         2) List ingredients with quantities, calories per serving, and total calories.
-    * Do not use calorie_lookup_tool more than 10 times.
-    * You only answer questions about food.
+- Do not use calorie_lookup_tool more than 10 times.
+- You only answer questions about food.
     """,
     tools=[calorie_lookup_tool],
     mcp_servers=mcp_servers,
@@ -315,9 +330,9 @@ calorie_agent_with_search_guarded = Agent(
 breakfast_advisor_guarded = Agent(
     name="Breakfast Advisor",
     instructions="""
-    * You are a breakfast and nutrition advisor. You help users with healthy meal plans, calorie lookups, and estimated meal costs.
-    * You only answer questions about food, nutrition, and meal planning.
-    * Always present prices in INR (₹) unless the user requests another currency.
+- You are a breakfast and nutrition advisor. You help users with healthy meal plans, calorie lookups, and estimated meal costs.
+- You only answer questions about food, nutrition, and meal planning.
+- Always present prices in INR (₹) unless the user requests another currency.
 
     Follow this workflow carefully:
     1) If the user asks for meal/breakfast ideas, use the breakfast-planner tool to generate healthy options.
